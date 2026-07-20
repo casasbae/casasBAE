@@ -50,6 +50,7 @@ export function organizationJsonLd() {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Ruta R 86, Km 1, Victoria-Traiguen",
       addressLocality: "Victoria",
       addressRegion: "Región de La Araucanía",
       addressCountry: "CL",
@@ -110,6 +111,7 @@ export function modelServiceJsonLd(model: Model) {
       telephone: siteConfig.phoneE164,
       address: {
         "@type": "PostalAddress",
+        streetAddress: "Ruta R 86, Km 1, Victoria-Traiguen",
         addressLocality: "Victoria",
         addressRegion: "Región de La Araucanía",
         addressCountry: "CL",

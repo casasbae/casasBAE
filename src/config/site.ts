@@ -7,7 +7,7 @@ export const siteConfig = {
   phoneE164: "+56966580456",
   phoneWa: "56966580456",
   email: "casasprefabricadasbae@gmail.com",
-  location: "Victoria, Región de La Araucanía, Chile",
+  location: "Ruta R 86, Km 1, Victoria-Traiguen",
   tagline: "Ubicadas en Victoria, el corazón de La Araucanía",
   logoAlt: "Logo Casas BAE",
   logoLight: "/images/logoclaro.webp",
