@@ -17,8 +17,8 @@ const options = [
 export function PersonalizationSection() {
   return (
     <section id="personalizacion" className="overflow-hidden bg-deep py-12 text-white md:py-20">
-      <div className="container-page grid min-w-0 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <Reveal>
+      <div className="container-page grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <Reveal className="min-w-0">
           <SectionHeader
             align="left"
             tone="dark"
@@ -32,8 +32,8 @@ export function PersonalizationSection() {
             </Button>
           </div>
         </Reveal>
-        <div>
-          <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pr-8 md:hidden">
+        <div className="min-w-0 max-w-full">
+          <div className="no-scrollbar flex w-full max-w-full snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pr-8 md:hidden">
             {options.map((option, index) => {
               const Icon = [Ruler, Wrench, Palette, Trees][index % 4];
               return (

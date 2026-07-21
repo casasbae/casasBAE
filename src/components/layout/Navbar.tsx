@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -11,32 +12,48 @@ import { Logo } from "@/components/ui/Logo";
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
+    const onScroll = () => {
+      const firstSection = document.querySelector<HTMLElement>("main > section");
+      const changeAt = firstSection
+        ? firstSection.offsetTop + firstSection.offsetHeight - 80
+        : 20;
+
+      setScrolled(window.scrollY >= changeAt);
+    };
+
+    const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition ${
-        scrolled ? "bg-ink/92 shadow-premium backdrop-blur" : "bg-ink/70 backdrop-blur-sm"
+        scrolled
+          ? "border-b border-ink/10 bg-white/[0.96] shadow-soft backdrop-blur"
+          : "bg-ink/80 backdrop-blur-sm"
       }`}
     >
-      <nav className="container-page flex min-h-[72px] items-center justify-between gap-3 py-3 text-white md:h-20 md:py-0">
+      <nav className={`container-page flex min-h-[72px] items-center justify-between gap-3 py-3 transition-colors md:h-20 md:py-0 ${scrolled ? "text-ink" : "text-white"}`}>
         <Link href="/" className="flex items-center gap-3" aria-label="Casas BAE inicio">
-          <Logo className="h-auto w-[106px] sm:w-[120px]" variant="light" />
+          <Logo className="h-auto w-[106px] sm:w-[120px]" variant={scrolled ? "dark" : "light"} />
           <span className="leading-tight hidden sm:block">
             <span className="block text-base font-bold">Casas BAE</span>
-            <span className="text-xs text-white/[0.65]">Victoria, La Araucanía</span>
+            <span className={`text-xs ${scrolled ? "text-ink/60" : "text-white/[0.65]"}`}>Victoria, La Araucanía</span>
           </span>
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="text-sm font-medium text-white/80 hover:text-white">
+            <Link key={item.href} href={item.href} className={`text-sm font-medium transition-colors ${scrolled ? "text-ink/75 hover:text-ink" : "text-white/80 hover:text-white"}`}>
               {item.label}
             </Link>
           ))}
@@ -58,7 +75,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.15] text-white lg:hidden"
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-md border transition-colors lg:hidden ${scrolled ? "border-ink/15 text-ink" : "border-white/[0.15] text-white"}`}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
