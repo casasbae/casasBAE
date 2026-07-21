@@ -41,6 +41,10 @@ export const metadata: Metadata = {
     images: ["/images/og-casas-bae.png"],
   },
   manifest: "/manifest.json",
+  icons: {
+    icon: [{ url: "/images/logo.ico", type: "image/x-icon" }],
+    shortcut: "/images/logo.ico",
+  },
   robots: {
     index: true,
     follow: true,
